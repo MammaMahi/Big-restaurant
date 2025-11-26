@@ -1,15 +1,16 @@
 public class Food extends MenuItem{
-    String spiceLevel;
-    int preparationTime;
+    private String spiceLevel;
+    private int preparationTime;
 
 
-    public Food(String itemId, String name, int price, String category, String spiceLevel, int preparationTime) {
-        super(itemId, name, price, category);
+    public Food(String name, double price, String spiceLevel, int preparationTime) {
+        super(name, price, "Food");
         this.spiceLevel=spiceLevel;
         this.preparationTime=preparationTime;
     }
-
+@Override
     public String getDetails(){
-        return "ID: " + itemId+ "Name: "+ name+ "Price: "+price+ "Category: " +category;
+        return "ID: " + getItemId()+ ", Name: "+ getName() + ", Price: "+getPrice()+ ", Category: " + getCategory()+
+                " , Spice: "+spiceLevel+ ", Preparation Time: "+preparationTime+"min";
     }
 }
